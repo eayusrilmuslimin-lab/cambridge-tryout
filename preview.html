@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambridge Tryout</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 p-6">
+
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8">
+
+    <h1 class="text-3xl font-bold text-center mb-2">
+      Cambridge English Tryout
+    </h1>
+
+    <p class="text-center text-gray-500 mb-8">
+      30 Multiple Choice Questions
+    </p>
+
+    <!-- INPUT NAMA -->
+    <div class="mb-8">
+      <label class="font-semibold block mb-2">
+        Nama Peserta
+      </label>
+
+      <input
+        type="text"
+        id="nama"
+        placeholder="Masukkan nama"
+        class="w-full border rounded-xl p-3"
+      >
+    </div>
+
+    <!-- TEMPAT SOAL -->
+    <form id="quizForm" class="space-y-6"></form>
+
+    <!-- BUTTON -->
+    <div class="text-center mt-10">
+      <button
+        onclick="submitQuiz()"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl text-lg font-semibold"
+      >
+        Submit Jawaban
+      </button>
+    </div>
+
+    <!-- HASIL -->
+    <div id="hasil" class="hidden mt-10 text-center">
+
+      <h2 class="text-3xl font-bold text-green-600 mb-4">
+        Hasil Tryout
+      </h2>
+
+      <p id="namaHasil" class="text-xl mb-2"></p>
+
+      <p id="scoreHasil" class="text-4xl font-bold"></p>
+
+    </div>
+
+  </div>
+
+<script>
+
+const questions = [
+
+{
+question: "What is the synonym of happy?",
+options: ["Sad", "Joyful", "Angry", "Hungry"],
+answer: "Joyful"
+},
+
+{
+question: "She ___ to school every day.",
+options: ["go", "goes", "gone", "going"],
+answer: "goes"
+},
+
+{
+question: "What color is the sky?",
+options: ["Blue", "Green", "Red", "Black"],
+answer: "Blue"
+},
+
+{
+question: "I ___ football yesterday.",
+options: ["play", "played", "playing", "plays"],
+answer: "played"
+},
+
+{
+question: "Choose the correct word.",
+options: ["Beautifull", "Beautiful", "Beautifal", "Beutiful"],
+answer: "Beautiful"
+},
+
+{
+question: "They ___ studying now.",
+options: ["is", "am", "are", "be"],
+answer: "are"
+},
+
+{
+question: "What is opposite of cold?",
+options: ["Cool", "Warm", "Hot", "Rainy"],
+answer: "Hot"
+},
+
+{
+question: "My mother ___ a teacher.",
+options: ["is", "are", "am", "be"],
+answer: "is"
+},
+
+{
+question: "Which one is a fruit?",
+options: ["Carrot", "Apple", "Potato", "Cabbage"],
+answer: "Apple"
+},
+
+{
+question: "We ___ dinner at 7 PM.",
+options: ["eat", "eats", "ate", "eating"],
+answer: "ate"
+},
+
+{
+question: "What is 10 + 5?",
+options: ["12", "13", "14", "15"],
+answer: "15"
+},
+
+{
+question: "She can ___ English.",
+options: ["speak", "speaks", "speaking", "spoken"],
+answer: "speak"
+},
+
+{
+question: "The cat is ___ the table.",
+options: ["on", "under", "from", "with"],
+answer: "under"
+},
+
+{
+question: "Which animal can fly?",
+options: ["Dog", "Cat", "Bird", "Cow"],
+answer: "Bird"
+},
+
+{
+question: "What is the past form of go?",
+options: ["goed", "gone", "went", "going"],
+answer: "went"
+},
+
+{
+question: "I have ___ apple.",
+options: ["a", "an", "the", "is"],
+answer: "an"
+},
+
+{
+question: "Which one is transportation?",
+options: ["Chair", "Bus", "Table", "Lamp"],
+answer: "Bus"
+},
+
+{
+question: "She ___ coffee every morning.",
+options: ["drink", "drinks", "drank", "drinking"],
+answer: "drinks"
+},
+
+{
+question: "What day comes after Monday?",
+options: ["Sunday", "Tuesday", "Friday", "Saturday"],
+answer: "Tuesday"
+},
+
+{
+question: "They ___ in Jakarta.",
+options: ["live", "lives", "living", "lived"],
+answer: "live"
+},
+
+{
+question: "Choose the correct sentence.",
+options: [
+"She go to school",
+"She goes to school",
+"She going school",
+"She gone school"
+],
+answer: "She goes to school"
+},
+
+{
+question: "What is opposite of big?",
+options: ["Huge", "Tall", "Small", "Wide"],
+answer: "Small"
+},
+
+{
+question: "Which one is a vegetable?",
+options: ["Banana", "Orange", "Cabbage", "Mango"],
+answer: "Cabbage"
+},
+
+{
+question: "We are ___ football now.",
+options: ["play", "plays", "playing", "played"],
+answer: "playing"
+},
+
+{
+question: "What is 8 x 2?",
+options: ["14", "15", "16", "18"],
+answer: "16"
+},
+
+{
+question: "My father ___ very tall.",
+options: ["is", "are", "am", "be"],
+answer: "is"
+},
+
+{
+question: "Choose the correct spelling.",
+options: ["Frend", "Friend", "Freind", "Frient"],
+answer: "Friend"
+},
+
+{
+question: "The sun rises in the ___.",
+options: ["West", "East", "North", "South"],
+answer: "East"
+},
+
+{
+question: "I ___ my homework last night.",
+options: ["do", "did", "done", "doing"],
+answer: "did"
+},
+
+{
+question: "What is the plural of child?",
+options: ["childs", "children", "childes", "childrens"],
+answer: "children"
+}
+
+];
+
+const quizForm = document.getElementById("quizForm");
+
+questions.forEach((q, index) => {
+
+  const div = document.createElement("div");
+
+  div.className = "bg-gray-50 p-5 rounded-2xl border";
+
+  div.innerHTML = `
+
+    <h3 class="font-bold text-lg mb-4">
+      ${index + 1}. ${q.question}
+    </h3>
+
+    <div class="space-y-3">
+
+      ${q.options.map(option => `
+
+        <label class="flex items-center gap-3 border rounded-xl p-3 cursor-pointer hover:bg-blue-50">
+
+          <input
+            type="radio"
+            name="q${index}"
+            value="${option}"
+          >
+
+          <span>${option}</span>
+
+        </label>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+  quizForm.appendChild(div);
+
+});
+
+async function submitQuiz(){
+
+  const nama = document.getElementById("nama").value;
+
+  if(nama === ""){
+
+    alert("Masukkan nama terlebih dahulu");
+    return;
+
+  }
+
+  let score = 0;
+
+  questions.forEach((q, index) => {
+
+    const selected = document.querySelector(
+      `input[name="q${index}"]:checked`
+    );
+
+    if(selected && selected.value === q.answer){
+
+      score++;
+
+    }
+
+  });
+
+  const finalScore = Math.round(
+    (score / questions.length) * 100
+  );
+
+  document.getElementById("hasil")
+    .classList.remove("hidden");
+
+  document.getElementById("namaHasil")
+    .innerText = `Nama: ${nama}`;
+
+  document.getElementById("scoreHasil")
+    .innerText = `Score: ${finalScore}`;
+
+  // =========================
+  // GOOGLE SHEET INTEGRATION
+  // =========================
+
+  const data = {
+    nama: nama,
+    score: finalScore
+  };
+
+  // GANTI URL INI
+  const scriptURL = "YOUR_GOOGLE_SCRIPT_URL";
+
+  fetch(scriptURL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(res => console.log("Success"))
+  .catch(err => console.log(err));
+
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
+
+}
+
+</script>
+
+</body>
+</html>
